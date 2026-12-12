@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "890358145412",
+    "firebase_url": "https://aquas-app-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "aquas-app",
+    "storage_bucket": "aquas-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:890358145412:android:1ce2975619673ffeecfdd1",
+        "android_client_info": {
+          "package_name": "com.example.aquas_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAV0jftP0KnnigQ-rc24nO-ft-7uC0foLs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
