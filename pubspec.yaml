@@ -2,7 +2,7 @@ name: aquas_app
 description: "Aplikasi monitoring suhu, humidity serta kelembapan tanah."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 2026.12.1
 
 environment:
   sdk: ^3.14.2
