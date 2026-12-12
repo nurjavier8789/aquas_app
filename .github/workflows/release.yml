@@ -1,0 +1,58 @@
+name: Build & Release Flutter APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Nama Tag Release (contoh: v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Build Release APK (Universal & Split ABI)
+        run: |
+          flutter build apk --release
+          flutter build apk --release --split-per-abi
+
+      - name: Rename Output APK Files
+        run: |
+          mkdir -p release-apks
+          cp build/app/outputs/flutter-apk/app-release.apk release-apks/Aquas-universal.apk
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk release-apks/Aquas-arm64-v8a.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk release-apks/Aquas-armeabi-v7a.apk
+
+      - name: Create GitHub Release & Upload APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag_name }}
+          name: Release ${{ inputs.tag_name }}
+          generate_release_notes: true
+          files: |
+            release-apks/Aquas-universal.apk
+            release-apks/Aquas-arm64-v8a.apk
+            release-apks/Aquas-armeabi-v7a.apk
